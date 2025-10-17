@@ -1,0 +1,240 @@
+/* Altura padrão para Header e Footer */
+:root {
+    --header-height: 56px;
+    --footer-height: 56px;
+    --app-white: #ffffff;
+    --app-light-gray: #f8f9fa;
+    --app-text: #3c4043;
+}
+
+/* Base e Estrutura */
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--app-light-gray); 
+    position: relative;
+    overflow: hidden;
+}
+
+/* Overlay opaco de fundo */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 9;
+    display: none;
+    cursor: pointer;
+}
+
+.overlay.show {
+    display: block;
+}
+
+/* Container do "dispositivo mobile" */
+.mobile-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mobile-device {
+    background-color: var(--app-white);
+    border-radius: 20px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    width: 375px; 
+    height: 812px; 
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+    transform: scale(0.9);
+    margin: 20px;
+}
+
+/* HEADER (Barra superior - Fixo no topo) */
+header {
+    background-color: var(--app-white);
+    border-bottom: 1px solid #f0f0f0;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    z-index: 100; 
+    flex-shrink: 0;
+}
+
+/* Navegação dentro do Header */
+.top-nav {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between; /* Garante que o título e o botão fiquem nas pontas */
+}
+
+.page-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: #3c4043;
+    flex-grow: 1;
+    text-align: center;
+    /* Ajuste para centralizar o título, considerando o botão no lado oposto */
+    /* Este valor deve ser a metade da largura do botão (44px/2 = 22px) + o padding do header (15px) = 37px */
+    padding-left: 37px; 
+    padding-right: 37px;
+}
+
+
+/* CORREÇÃO CRUCIAL: Estilo para o Botão do Menu */
+#menu_resp {
+    font-size: 24px;
+    cursor: pointer;
+    color: #5f6368; 
+    
+    /* Garante visibilidade e área de clique */
+    width: 44px; 
+    height: 44px;
+    box-sizing: border-box; 
+    
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    
+    /* Remove estilos padrão do <button> que podem esconder o conteúdo */
+    border: none; 
+    background: none; 
+    padding: 0; /* Removendo padding interno e usando width/height */
+    
+    border-radius: 50%; 
+    transition: background-color 0.2s ease;
+    user-select: none;
+    flex-shrink: 0; 
+    
+    /* Para garantir que o ícone não seja afetado pelo tamanho da fonte do header */
+    line-height: 1; 
+}
+
+#menu_resp:hover {
+    background-color: #f0f0f0;
+}
+
+/* FOOTER (Barra inferior - Fixo na base) */
+footer {
+    height: var(--footer-height);
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(2px);
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--app-text);
+    z-index: 100;
+    flex-shrink: 0;
+}
+
+/* MAIN (Container de Conteúdo - Ocupa o restante) */
+.content-container {
+    flex-grow: 1;
+    background-color: var(--app-light-gray); 
+    color: var(--app-text);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Telas do App */
+.app-screen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto; 
+    background-color: var(--app-light-gray);
+}
+
+.app-screen.hidden {
+    display: none;
+}
+
+/* MENU SUSPENSO (Sidebar) */
+.main-menu {
+    position: absolute;
+    top: var(--header-height); 
+    left: 0;
+    height: calc(100% - var(--header-height)); 
+    width: 100%; 
+    background-color: var(--app-white);
+    transform: translateX(-100%); 
+    transition: transform 0.3s ease-out;
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    box-sizing: border-box;
+    
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 50px;
+}
+
+.main-menu.show-menu {
+    transform: translateX(0);
+}
+
+.menu-list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    width: 80%; 
+    max-width: 300px;
+    text-align: center; 
+}
+
+.menu-list li a {
+    color: var(--app-text);
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    font-size: 16px;
+    border-bottom: 1px solid #f0f0f0; 
+    transition: background-color 0.2s ease;
+}
+
+.menu-list li:last-child a {
+    border-bottom: none;
+}
+
+/* ... restante dos estilos de conteúdo (cards) ... */
+.welcome-text, .section-title {
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+.card {
+    background-color: var(--app-white);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    margin-bottom: 15px;
+}
+.card h2 {
+    font-size: 1.1em;
+    margin-top: 0;
+    color: #202124;
+}

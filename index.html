@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Demo - Pedro Geremias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="mobile-wrapper">
+        <div class="overlay"></div> 
+        
+        <article class="mobile-device">
+            
+            <header>
+                <nav class="top-nav">
+                    <button id="menu_resp" class="menu-icon" aria-expanded="false" aria-controls="main-menu">&#9776;</button>
+                    <h1 class="page-title">Meu App</h1>
+                </nav>
+            </header>
+
+            <nav class="main-menu" id="main-menu">
+                <ul class="menu-list">
+                    <li><a href="#" data-section="inicio">Início</a></li>
+                    <li><a href="#" data-section="teste">Teste</a></li>
+                    <li><a href="#" data-section="configuracoes">Configurações</a></li>
+                    <li><a href="#" data-section="sobre">Sobre</a></li>
+                </ul>
+            </nav>
+
+            <main class="content-container">
+                
+                <section id="inicio" class="app-screen active">
+                    <p class="welcome-text">Bem vindo USUARIO</p>
+                    <section class="card card1">
+                        <h2>Card 1: Notificações</h2>
+                        <p>Veja as últimas notificações do seu aplicativo.</p>
+                    </section>
+                    <section class="card card2">
+                        <h2>Card 2: Configurações Rápidas</h2>
+                        <p>Acesse as opções mais usadas do sistema.</p>
+                    </section>
+                    <section class="card card3">
+                        <h2>Card 3: Ajuda</h2>
+                        <p>Encontre guias e suporte técnico.</p>
+                    </section>
+                </section>
+                
+                <section id="teste" class="app-screen hidden">
+                    <p class="section-title">Testes e Funcionalidades</p>
+                    <section class="card card1"><h2>Card Teste 1</h2><p>Item 1 para teste.</p></section>
+                    <section class="card card2"><h2>Card Teste 2</h2><p>Item 2 para teste.</p></section>
+                    <section class="card card3"><h2>Card Teste 3</h2><p>Item 3 para teste.</p></section>
+                    <section class="card card4"><h2>Card Teste 4</h2><p>Item 4 para teste.</p></section>
+                </section>
+
+                <section id="configuracoes" class="app-screen hidden">
+                    <p class="section-title">Ajuste de Configurações</p>
+                    <p>Aqui você pode gerenciar suas preferências.</p>
+                </section>
+                
+                <section id="sobre" class="app-screen hidden">
+                    <p class="section-title">Sobre o Aplicativo</p>
+                    <section class="card card-about">
+                        <h2>Versão e Detalhes</h2>
+                        <p>Aplicação de demonstração desenvolvida para fins educacionais.</p>
+                        <p>Versão 1.0.0</p>
+                    </section>
+                </section>
+            </main>
+            
+            <footer>
+                <p>Desenvolvido por Pedro Geremias</p>
+            </footer>
+
+        </article> 
+        
+    </section> 
+
+    <script src="script.js"></script>
+
+</body>
+</html>
